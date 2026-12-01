@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ Arena | Học Lý Thuyết & Luyện Code Tự Do</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚔️ C++ Arena</span>
+      <span class="subtitle">Luyện tập C++ tự do</span>
+    </div>
+
+    <div class="player-hud">
+      <div id="streak-badge" class="streak-badge" title="Chuỗi giải đúng liên tiếp">
+        🔥 <span id="streak-count">0</span>
+      </div>
+
+      <div class="solved-badge" title="Tổng số bài tập đã vượt qua">
+        ✅ Đã giải: <strong id="solved-total-count">0</strong>/<span id="problem-total-count">0</span> bài
+      </div>
+
+      <button id="open-account-btn" class="btn-account" title="Đăng nhập / Lưu tiến độ / Bảng xếp hạng">
+        👤 <span id="hud-username">Khách (Lưu trên máy)</span>
+      </button>
+
+      <button id="sound-toggle-btn" class="btn-icon" title="Bật/Tắt âm thanh">🔊</button>
+    </div>
+  </header>
+
+  <!-- Khu vực chính -->
+  <main class="container">
+    <!-- Cột trái: Phòng code tự do & Danh sách chủ đề -->
+    <aside class="sidebar">
+      <button id="open-sandbox-btn" class="sandbox-nav-btn">
+        🧪 Phòng Code Tự Do (Sandbox)
+      </button>
+
+      <div class="sidebar-divider"></div>
+      <h2 class="sidebar-title">📚 Danh sách Chủ đề</h2>
+      <div id="roadmap-list" class="roadmap-list"></div>
+    </aside>
+
+    <!-- Cột phải: Không gian học & làm bài -->
+    <section class="workspace">
+      <!-- CHẾ ĐỘ A: LÝ THUYẾT & BÀI TẬP -->
+      <div id="curriculum-container">
+        <div class="workspace-header">
+          <div>
+            <span id="current-topic-tag" class="stage-tag">Chủ đề 1</span>
+            <h1 id="workspace-title">Nhập xuất & Biến cơ bản</h1>
+          </div>
+          <div class="mode-tabs">
+            <button id="tab-theory" class="tab-btn active">📖 Lý Thuyết</button>
+            <button id="tab-practice" class="tab-btn">💻 Bài Tập</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Lý thuyết -->
+        <div id="theory-view" class="panel animate-fade">
+          <div id="theory-content" class="theory-body"></div>
+          <div class="theory-footer">
+            <button id="go-practice-btn" class="btn-primary btn-glow">
+              💻 Chuyển sang làm bài tập →
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Danh sách bài tập trong chủ đề -->
+        <div id="practice-view" class="panel animate-fade hidden">
+          <div id="problem-selector" class="problem-selector"></div>
+
+          <div class="problem-box">
+            <div class="problem-meta">
+              <h3 id="problem-title">Tên bài tập</h3>
+              <span id="problem-status-pill" class="status-pill">Chưa giải</span>
+            </div>
+            <p id="problem-desc" class="problem-desc"></p>
+
+            <div class="io-grid">
+              <div class="io-card">
+                <strong>Đầu vào (Input):</strong>
+                <p id="problem-input-desc"></p>
+              </div>
+              <div class="io-card">
+                <strong>Đầu ra (Output):</strong>
+                <p id="problem-output-desc"></p>
+              </div>
+            </div>
+
+            <div class="sample-box">
+              <div>
+                <span class="sample-label">Ví dụ Input:</span>
+                <pre id="sample-input"></pre>
+              </div>
+              <div>
+                <span class="sample-label">Ví dụ Output:</span>
+                <pre id="sample-output"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="editor-toolbar">
+              <span class="file-tab">📄 main.cpp <small>(C++17)</small></span>
+              <button id="reset-code-btn" class="btn-small">↺ Khôi phục code mẫu</button>
+            </div>
+            <div class="editor-wrapper">
+              <textarea id="code-editor"></textarea>
+            </div>
+
+            <div class="action-bar">
+              <button id="run-sample-btn" class="btn-secondary">▶ Chạy thử ví dụ</button>
+              <button id="submit-code-btn" class="btn-primary btn-glow">🚀 Nộp bài chấm điểm</button>
+            </div>
+          </div>
+
+          <div class="console-section">
+            <div class="console-header">
+              <span>🖥️ Kết quả biên dịch & Chấm bài</span>
+              <div id="testcase-pills" class="testcase-pills"></div>
+            </div>
+            <pre id="console-output" class="console-output">Sẵn sàng. Hãy viết code và bấm "Chạy thử" hoặc "Nộp bài".</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ B: PHÒNG CODE TỰ DO (SANDBOX) -->
+      <div id="sandbox-container" class="animate-fade hidden">
+        <div class="workspace-header">
+          <div>
+            <span class="stage-tag">Môi trường thử nghiệm tự do</span>
+            <h1>🧪 Phòng Code Tự Do (C++17 Sandbox)</h1>
+          </div>
+          <button id="back-to-course-btn" class="btn-secondary">← Quay lại Bài tập</button>
+        </div>
+
+        <div class="editor-section">
+          <div class="editor-toolbar">
+            <span class="file-tab">📄 sandbox.cpp <small>(Tự do viết & chạy thử code)</small></span>
+            <button id="reset-sandbox-btn" class="btn-small">↺ Xóa về khung chuẩn</button>
+          </div>
+          <div class="editor-wrapper">
+            <textarea id="sandbox-editor"></textarea>
+          </div>
+        </div>
+
+        <div class="sandbox-io-grid">
+          <div class="sandbox-box">
+            <label for="sandbox-stdin" class="sample-label">📥 Dữ liệu đầu vào (Input / cin):</label>
+            <textarea id="sandbox-stdin" class="stdin-input" placeholder="Nhập dữ liệu đầu vào tại đây (nếu chương trình có dùng cin)..."></textarea>
+          </div>
+          <div class="sandbox-box">
+            <div class="sandbox-out-header">
+              <span class="sample-label">📤 Kết quả màn hình (Output / cout):</span>
+              <button id="run-sandbox-btn" class="btn-primary btn-glow">▶ Chạy Code</button>
+            </div>
+            <pre id="sandbox-output" class="console-output sandbox-console">Bấm "Chạy Code" để biên dịch và xem kết quả...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Tài khoản & Bảng xếp hạng -->
+  <div id="account-modal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-top">
+        <h2>👤 Lưu Tiến Độ & Bảng Xếp Hạng</h2>
+        <button id="close-account-btn" class="btn-small">✕ Đóng</button>
+      </div>
+
+      <div class="account-grid">
+        <div class="account-panel">
+          <h3>🔐 Đăng nhập đồng bộ</h3>
+          <p class="muted-text">Nhập <b>Tên hiển thị</b> và <b>Mã PIN 4 số</b> để lưu danh sách bài đã giải. Dùng đúng tên & PIN này trên thiết bị khác để tải lại tiến độ.</p>
+
+          <div class="form-group">
+            <label>Tên hiển thị:</label>
+            <input type="text" id="auth-username" placeholder="VD: TuanPro2k7" maxlength="20" />
+          </div>
+          <div class="form-group">
+            <label>Mã PIN bảo vệ (4 chữ số):</label>
+            <input type="password" id="auth-pin" placeholder="VD: 1234" maxlength="4" inputmode="numeric" />
+          </div>
+
+          <div class="auth-actions">
+            <button id="login-sync-btn" class="btn-primary btn-glow">☁️ Đăng nhập & Đồng bộ</button>
+            <button id="logout-btn" class="btn-ghost">Đăng xuất</button>
+          </div>
+          <p id="auth-status" class="auth-status"></p>
+        </div>
+
+        <div class="account-panel">
+          <div class="lb-header">
+            <h3>🏆 Bảng xếp hạng số bài đã giải</h3>
+            <button id="refresh-lb-btn" class="btn-small">↻ Làm mới</button>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list">
+            <p class="muted-text">Đang tải bảng xếp hạng...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
