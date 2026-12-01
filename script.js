@@ -1,23 +1,19 @@
-// Cấu hình mốc thăng cấp
-const RANKS = [
-  { level: 1, minXp: 0, title: "Tân binh" },
-  { level: 2, minXp: 100, title: "Học việc Vòng lặp" },
-  { level: 3, minXp: 220, title: "Chiến binh Mảng & Hàm" },
-  { level: 4, minXp: 360, title: "Pháp sư Thuật toán" }
-];
+// =========================================================================
+// DÁN LINK FIREBASE REALTIME DATABASE VÀO ĐÂY NẾU MUỐN ĐỒNG BỘ GIỮA NHIỀU MÁY
+// Ví dụ: "https://hoc-cpp-default-rtdb.asia-southeast1.firebasedatabase.app"
+// =========================================================================
+const FIREBASE_DB_URL = "";
 
-// Kho nội dung Lý thuyết + Bài tập thực hành
-const CURRICULUM = [
+// Danh sách toàn bộ Chủ đề & Bài tập (Mở tự do 100%, không khóa bài)
+const TOPICS = [
   {
-    id: "stage-1",
-    levelReq: 1,
-    title: "Chương 1: Nhập xuất & Biến cơ bản",
-    lesson: {
-      xp: 15,
-      content: `
-        <h3>1. Cấu trúc chuẩn của một chương trình C++</h3>
-        <p>Mọi chương trình C++ cơ bản đều bắt đầu thực thi từ hàm <code>main()</code>. Thư viện <code>&lt;iostream&gt;</code> cung cấp lệnh nhập <code>cin</code> và xuất <code>cout</code>.</p>
-        <pre><code>#include &lt;iostream&gt;
+    id: "topic-1",
+    tag: "Chủ đề 1",
+    title: "Nhập xuất & Biến cơ bản",
+    lesson: `
+      <h3>1. Cấu trúc chuẩn của một chương trình C++</h3>
+      <p>Mọi chương trình C++ cơ bản đều bắt đầu thực thi từ hàm <code>main()</code>. Thư viện <code>&lt;iostream&gt;</code> cung cấp lệnh nhập <code>cin</code> và xuất <code>cout</code>.</p>
+      <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
 int main() {
@@ -26,19 +22,17 @@ int main() {
     cout &lt;&lt; a + b;      // In tổng ra màn hình
     return 0;
 }</code></pre>
-        <h3>2. Các kiểu dữ liệu hay dùng</h3>
-        <ul>
-          <li><code>int</code>: Số nguyên (lưu được khoảng -2 tỷ đến +2 tỷ).</li>
-          <li><code>long long</code>: Số nguyên lớn (dùng khi kết quả vượt quá 2 tỷ).</li>
-          <li><code>double</code>: Số thực có dấu phẩy động (ví dụ: <code>3.14</code>).</li>
-        </ul>
-      `
-    },
+      <h3>2. Các kiểu dữ liệu hay dùng</h3>
+      <ul>
+        <li><code>int</code>: Số nguyên (lưu được khoảng -2 tỷ đến +2 tỷ).</li>
+        <li><code>long long</code>: Số nguyên lớn (dùng khi kết quả vượt quá 2 tỷ).</li>
+        <li><code>double</code>: Số thực có dấu phẩy động (ví dụ: <code>3.14</code>).</li>
+      </ul>
+    `,
     problems: [
       {
         id: "p1-sum",
         title: "Bài 1: Tổng hai số nguyên",
-        xp: 45,
         desc: "Viết chương trình nhập vào hai số nguyên a và b, in ra tổng của chúng.",
         inputDesc: "Hai số nguyên a và b cách nhau bởi dấu cách.",
         outputDesc: "Một số nguyên duy nhất là tổng a + b.",
@@ -52,7 +46,6 @@ int main() {
       {
         id: "p1-rect",
         title: "Bài 2: Chu vi & Diện tích HCN",
-        xp: 50,
         desc: "Nhập chiều dài và chiều rộng hình chữ nhật (số nguyên dương). In ra chu vi và diện tích cách nhau 1 dấu cách.",
         inputDesc: "Hai số nguyên dương d và r.",
         outputDesc: "Hai số nguyên: chu vi và diện tích, cách nhau bởi một khoảng trắng.",
@@ -66,33 +59,28 @@ int main() {
     ]
   },
   {
-    id: "stage-2",
-    levelReq: 2,
-    title: "Chương 2: Rẽ nhánh & Vòng lặp",
-    lesson: {
-      xp: 20,
-      content: `
-        <h3>1. Câu lệnh điều kiện if - else</h3>
-        <p>Dùng để kiểm tra điều kiện đúng/sai. Lưu ý phép so sánh bằng trong C++ là <code>==</code> (hai dấu bằng), phép chia lấy dư là <code>%</code>.</p>
-        <pre><code>if (n % 2 == 0) {
+    id: "topic-2",
+    tag: "Chủ đề 2",
+    title: "Rẽ nhánh & Vòng lặp",
+    lesson: `
+      <h3>1. Câu lệnh điều kiện if - else</h3>
+      <p>Dùng để kiểm tra điều kiện đúng/sai. Lưu ý phép so sánh bằng trong C++ là <code>==</code>, phép chia lấy dư là <code>%</code>.</p>
+      <pre><code>if (n % 2 == 0) {
     cout &lt;&lt; "CHAN";
 } else {
     cout &lt;&lt; "LE";
 }</code></pre>
-        <h3>2. Vòng lặp for</h3>
-        <p>Dùng khi biết trước số lần lặp, ví dụ duyệt từ <code>1</code> đến <code>n</code>:</p>
-        <pre><code>long long tong = 0;
+      <h3>2. Vòng lặp for</h3>
+      <pre><code>long long tong = 0;
 for (int i = 1; i &lt;= n; i++) {
     tong += i;
 }
 cout &lt;&lt; tong;</code></pre>
-      `
-    },
+    `,
     problems: [
       {
         id: "p2-even-odd",
         title: "Bài 1: Chẵn hay Lẻ?",
-        xp: 50,
         desc: "Cho một số nguyên N. In ra CHAN nếu N chia hết cho 2, ngược lại in ra LE.",
         inputDesc: "Một số nguyên N.",
         outputDesc: "In ra CHAN hoặc LE (viết hoa).",
@@ -106,7 +94,6 @@ cout &lt;&lt; tong;</code></pre>
       {
         id: "p2-sum-n",
         title: "Bài 2: Tổng từ 1 đến N",
-        xp: 60,
         desc: "Tính tổng các số nguyên từ 1 đến N (1 + 2 + ... + N).",
         inputDesc: "Số nguyên dương N (N <= 100000).",
         outputDesc: "Tổng các số từ 1 đến N.",
@@ -120,31 +107,27 @@ cout &lt;&lt; tong;</code></pre>
     ]
   },
   {
-    id: "stage-3",
-    levelReq: 3,
-    title: "Chương 3: Mảng một chiều",
-    lesson: {
-      xp: 25,
-      content: `
-        <h3>1. Khai báo và duyệt mảng trong C++</h3>
-        <p>Mảng lưu trữ nhiều phần tử cùng kiểu dữ liệu liên tiếp nhau. Chỉ số mảng bắt đầu từ <code>0</code> đến <code>n - 1</code>.</p>
-        <pre><code>int n;
+    id: "topic-3",
+    tag: "Chủ đề 3",
+    title: "Mảng một chiều",
+    lesson: `
+      <h3>1. Khai báo và duyệt mảng trong C++</h3>
+      <p>Mảng lưu trữ nhiều phần tử cùng kiểu dữ liệu liên tiếp nhau. Chỉ số mảng bắt đầu từ <code>0</code> đến <code>n - 1</code>.</p>
+      <pre><code>int n;
 cin &gt;&gt; n;
 int a[1005];
 for (int i = 0; i &lt; n; i++) {
     cin &gt;&gt; a[i];
 }</code></pre>
-        <h3>2. Kỹ thuật tìm giá trị lớn nhất (Max)</h3>
-        <p>Gán <code>maxVal = a[0]</code>, sau đó duyệt qua các phần tử còn lại; nếu <code>a[i] &gt; maxVal</code> thì cập nhật lại <code>maxVal = a[i]</code>.</p>
-      `
-    },
+      <h3>2. Tìm giá trị lớn nhất trong mảng</h3>
+      <p>Khởi tạo <code>maxVal = a[0]</code>, sau đó duyệt qua từng phần tử; nếu <code>a[i] &gt; maxVal</code> thì cập nhật <code>maxVal = a[i]</code>.</p>
+    `,
     problems: [
       {
         id: "p3-max-arr",
         title: "Bài 1: Tìm số lớn nhất trong mảng",
-        xp: 80,
         desc: "Cho mảng gồm N số nguyên. Hãy tìm và in ra giá trị lớn nhất trong mảng đó.",
-        inputDesc: "Dòng 1 chứa số nguyên N. Dòng 2 chứa N số nguyên cách nhau bởi dấu cách.",
+        inputDesc: "Dòng 1 chứa số nguyên N. Dòng 2 chứa N số nguyên.",
         outputDesc: "Số nguyên lớn nhất trong mảng.",
         starterCode: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a[1005];\n    for (int i = 0; i < n; i++) cin >> a[i];\n    \n    return 0;\n}`,
         testCases: [
@@ -152,12 +135,99 @@ for (int i = 0; i &lt; n; i++) {
           { input: "4\n-10 -3 -25 -7", expected: "-3" },
           { input: "1\n42", expected: "42" }
         ]
+      },
+      {
+        id: "p3-count-even",
+        title: "Bài 2: Đếm số chẵn trong mảng",
+        desc: "Đếm xem trong mảng N số nguyên có bao nhiêu phần tử là số chẵn.",
+        inputDesc: "Dòng 1 chứa N. Dòng 2 chứa N số nguyên.",
+        outputDesc: "Số lượng số chẵn trong mảng.",
+        starterCode: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a[1005];\n    for (int i = 0; i < n; i++) cin >> a[i];\n    \n    return 0;\n}`,
+        testCases: [
+          { input: "5\n1 2 4 7 8", expected: "3" },
+          { input: "3\n1 3 5", expected: "0" },
+          { input: "4\n0 -2 10 9", expected: "3" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "topic-4",
+    tag: "Chủ đề 4",
+    title: "Xâu & Mảng ký tự (String & Char)",
+    lesson: `
+      <h3>1. Mảng ký tự (char[]) vs Kiểu xâu (std::string)</h3>
+      <p>Bạn có thể lưu chuỗi văn bản bằng mảng ký tự kiểu C (<code>char s[1005];</code> kết thúc bằng <code>'\\0'</code>) hoặc dùng thư viện chuẩn <code>&lt;string&gt;</code>.</p>
+      <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s); // Đọc cả dòng bao gồm cả dấu cách!
+    cout &lt;&lt; "Do dai: " &lt;&lt; s.length() &lt;&lt; endl;
+    
+    // Duyệt từng ký tự trong xâu
+    for (int i = 0; i &lt; s.length(); i++) {
+        if (s[i] &gt;= 'a' &amp;&amp; s[i] &lt;= 'z') {
+            s[i] = s[i] - 32; // Đổi chữ thường thành IN HOA theo mã ASCII
+        }
+    }
+    cout &lt;&lt; s;
+    return 0;
+}</code></pre>
+      <h3>2. Mẹo xử lý ký tự hay gặp</h3>
+      <ul>
+        <li><code>'0'</code> đến <code>'9'</code> có mã ASCII liên tiếp nhau: muốn đổi ký tự số sang giá trị số nguyên, lấy <code>c - '0'</code>.</li>
+        <li><code>s.length()</code> trả về độ dài của <code>string</code>. Với mảng ký tự <code>char a[]</code>, dùng <code>strlen(a)</code> (thư viện <code>&lt;cstring&gt;</code>).</li>
+      </ul>
+    `,
+    problems: [
+      {
+        id: "p4-count-upper",
+        title: "Bài 1: Đếm chữ cái IN HOA",
+        desc: "Nhập vào một xâu ký tự (có thể chứa dấu cách, chữ số và ký tự đặc biệt). Đếm xem có bao nhiêu chữ cái tiếng Anh IN HOA ('A'..'Z').",
+        inputDesc: "Một dòng chứa xâu ký tự s (độ dài <= 1000).",
+        outputDesc: "Một số nguyên là số lượng chữ cái in hoa.",
+        starterCode: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    // Đếm các ký tự từ 'A' đến 'Z'\n    \n    return 0;\n}`,
+        testCases: [
+          { input: "Hoc Code C++ Vui Qua!", expected: "5" },
+          { input: "lap trinh 2026", expected: "0" },
+          { input: "UNETI IT CLUB", expected: "11" }
+        ]
+      },
+      {
+        id: "p4-palindrome",
+        title: "Bài 2: Kiểm tra xâu đối xứng (Palindrome)",
+        desc: "Xâu đối xứng là xâu đọc xuôi hay đọc ngược đều giống nhau (ví dụ: 'madam', 'abba'). Nhập một xâu không dấu cách, in ra YES nếu đối xứng, ngược lại in ra NO.",
+        inputDesc: "Một xâu ký tự s không chứa khoảng trắng.",
+        outputDesc: "In ra YES hoặc NO.",
+        starterCode: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    // So sánh s[i] với s[n - 1 - i]\n    \n    return 0;\n}`,
+        testCases: [
+          { input: "madam", expected: "YES" },
+          { input: "hello", expected: "NO" },
+          { input: "abccba", expected: "YES" },
+          { input: "a", expected: "YES" }
+        ]
+      },
+      {
+        id: "p4-sum-digits",
+        title: "Bài 3: Tổng các chữ số trong xâu",
+        desc: "Cho một xâu lẫn lộn chữ cái và chữ số (ví dụ: 'a1b2c3'). Hãy tính tổng giá trị tất cả các chữ số xuất hiện trong xâu đó (1 + 2 + 3 = 6).",
+        inputDesc: "Một xâu ký tự s không chứa khoảng trắng.",
+        outputDesc: "Tổng các chữ số có trong xâu.",
+        starterCode: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    // Gợi ý: nếu s[i] >= '0' && s[i] <= '9' thì cộng (s[i] - '0')\n    \n    return 0;\n}`,
+        testCases: [
+          { input: "a1b2c3", expected: "6" },
+          { input: "Cpp2026Pro9", expected: "19" },
+          { input: "KhongCoSoNao", expected: "0" }
+        ]
       }
     ]
   }
 ];
 
-// Bộ tổng hợp âm thanh Web Audio API (Không cần file mp3 ngoài)
+// Âm thanh phản hồi Web Audio API
 const SoundFX = {
   enabled: true,
   ctx: null,
@@ -183,15 +253,9 @@ const SoundFX = {
     osc.stop(this.ctx.currentTime + delay + duration);
   },
   pass() {
-    this.playTone(523.25, "triangle", 0.14, 0);      // C5
-    this.playTone(659.25, "triangle", 0.14, 0.09);   // E5
-    this.playTone(783.99, "triangle", 0.25, 0.18);   // G5
-  },
-  levelUp() {
-    this.playTone(523.25, "sine", 0.15, 0, 0.16);
-    this.playTone(659.25, "sine", 0.15, 0.1, 0.16);
-    this.playTone(783.99, "sine", 0.15, 0.2, 0.16);
-    this.playTone(1046.5, "triangle", 0.45, 0.3, 0.2);
+    this.playTone(523.25, "triangle", 0.14, 0);
+    this.playTone(659.25, "triangle", 0.14, 0.09);
+    this.playTone(783.99, "triangle", 0.25, 0.18);
   },
   error() {
     this.playTone(196.0, "sawtooth", 0.16, 0, 0.08);
@@ -199,19 +263,189 @@ const SoundFX = {
   }
 };
 
-// Trạng thái lưu trữ
-let state = JSON.parse(localStorage.getItem("cpp_rpg_state")) || {
-  xp: 0,
+// =========================================================================
+// QUẢN LÝ TÀI KHOẢN & LƯU DANH SÁCH BÀI ĐÃ GIẢI
+// =========================================================================
+let currentUser = JSON.parse(localStorage.getItem("cpp_arena_user")) || null;
+
+function getStorageKey() {
+  return currentUser ? `cpp_arena_data_${currentUser.safeKey}` : "cpp_arena_data_guest";
+}
+
+let state = JSON.parse(localStorage.getItem(getStorageKey())) || {
   streak: 0,
-  readLessons: [],
   solvedProblems: []
 };
-if (typeof state.streak !== "number") state.streak = 0;
 
-let currentStageIndex = 0;
-let currentProblemIndex = 0;
+function sanitizeKey(name) {
+  return name.trim().toLowerCase().replace(/[.#$\[\]\/\\]/g, "_");
+}
 
-// Khởi tạo trình soạn thảo CodeMirror C++
+function getTotalProblemsCount() {
+  return TOPICS.reduce((sum, topic) => sum + topic.problems.length, 0);
+}
+
+async function saveState() {
+  localStorage.setItem(getStorageKey(), JSON.stringify(state));
+
+  if (currentUser && FIREBASE_DB_URL.trim() !== "") {
+    const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+    try {
+      await fetch(`${cleanUrl}/users/${currentUser.safeKey}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: currentUser.username,
+          pin: currentUser.pin,
+          streak: state.streak || 0,
+          solvedProblems: state.solvedProblems || [],
+          updatedAt: Date.now()
+        })
+      });
+    } catch (e) {
+      console.warn("Lỗi đồng bộ Firebase:", e);
+    }
+  }
+}
+
+async function handleLoginAndSync() {
+  const rawName = document.getElementById("auth-username").value.trim();
+  const pin = document.getElementById("auth-pin").value.trim();
+  const statusEl = document.getElementById("auth-status");
+
+  if (!rawName || rawName.length < 2) {
+    statusEl.style.color = "var(--red-text)";
+    statusEl.textContent = "❌ Tên hiển thị phải có ít nhất 2 ký tự.";
+    return;
+  }
+  if (!/^\d{4}$/.test(pin)) {
+    statusEl.style.color = "var(--red-text)";
+    statusEl.textContent = "❌ Mã PIN phải gồm đúng 4 chữ số (VD: 1234).";
+    return;
+  }
+
+  const safeKey = sanitizeKey(rawName);
+  statusEl.style.color = "var(--accent)";
+  statusEl.textContent = "⏳ Đang kiểm tra tài khoản...";
+
+  if (FIREBASE_DB_URL.trim() !== "") {
+    const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+    try {
+      const res = await fetch(`${cleanUrl}/users/${safeKey}.json`);
+      const cloudData = await res.json();
+
+      if (cloudData) {
+        if (String(cloudData.pin) !== pin) {
+          statusEl.style.color = "var(--red-text)";
+          statusEl.textContent = "❌ Tên này đã có người dùng và bạn nhập sai mã PIN!";
+          return;
+        }
+        currentUser = { username: cloudData.username || rawName, safeKey, pin };
+        state = {
+          streak: cloudData.streak || 0,
+          solvedProblems: cloudData.solvedProblems || []
+        };
+        localStorage.setItem("cpp_arena_user", JSON.stringify(currentUser));
+        localStorage.setItem(getStorageKey(), JSON.stringify(state));
+
+        statusEl.style.color = "var(--green-text)";
+        statusEl.textContent = `✅ Chào mừng ${currentUser.username} quay lại! Đã tải tiến độ từ mây.`;
+      } else {
+        currentUser = { username: rawName, safeKey, pin };
+        localStorage.setItem("cpp_arena_user", JSON.stringify(currentUser));
+        await saveState();
+
+        statusEl.style.color = "var(--green-text)";
+        statusEl.textContent = `🎉 Đã tạo tài khoản "${rawName}" và lưu tiến độ lên mây!`;
+      }
+      refreshAllUI();
+      loadLeaderboard();
+    } catch (err) {
+      statusEl.style.color = "var(--red-text)";
+      statusEl.textContent = "❌ Không kết nối được Firebase. Kiểm tra lại FIREBASE_DB_URL.";
+    }
+  } else {
+    const localSaved = JSON.parse(localStorage.getItem(`cpp_arena_data_${safeKey}`));
+    const savedPin = localStorage.getItem(`cpp_arena_pin_${safeKey}`);
+
+    if (savedPin && savedPin !== pin) {
+      statusEl.style.color = "var(--red-text)";
+      statusEl.textContent = "❌ Sai mã PIN của tài khoản này trên trình duyệt!";
+      return;
+    }
+
+    currentUser = { username: rawName, safeKey, pin };
+    localStorage.setItem("cpp_arena_user", JSON.stringify(currentUser));
+    localStorage.setItem(`cpp_arena_pin_${safeKey}`, pin);
+
+    if (localSaved) {
+      state = localSaved;
+    } else {
+      localStorage.setItem(getStorageKey(), JSON.stringify(state));
+    }
+
+    statusEl.style.color = "var(--green-text)";
+    statusEl.textContent = `✅ Đã đăng nhập "${rawName}" (Lưu trên trình duyệt này).`;
+    refreshAllUI();
+    loadLeaderboard();
+  }
+}
+
+function handleLogout() {
+  currentUser = null;
+  localStorage.removeItem("cpp_arena_user");
+  state = JSON.parse(localStorage.getItem("cpp_arena_data_guest")) || {
+    streak: 0,
+    solvedProblems: []
+  };
+  document.getElementById("auth-status").textContent = "Đã đăng xuất về chế độ Khách.";
+  refreshAllUI();
+}
+
+async function loadLeaderboard() {
+  const lbEl = document.getElementById("leaderboard-list");
+  const totalProbs = getTotalProblemsCount();
+
+  if (FIREBASE_DB_URL.trim() === "") {
+    lbEl.innerHTML = `<p class="muted-text">Chưa gắn link Firebase nên chưa thể xếp hạng online giữa nhiều máy.<br/>Hiện tại bạn đã giải <b>${(state.solvedProblems || []).length}/${totalProbs} bài</b>.</p>`;
+    return;
+  }
+
+  lbEl.innerHTML = `<p class="muted-text">⏳ Đang tải bảng xếp hạng...</p>`;
+  const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+  try {
+    const res = await fetch(`${cleanUrl}/users.json`);
+    const usersObj = await res.json();
+    if (!usersObj) {
+      lbEl.innerHTML = `<p class="muted-text">Chưa có thành viên nào ghi danh.</p>`;
+      return;
+    }
+
+    const list = Object.values(usersObj).sort(
+      (a, b) => (b.solvedProblems?.length || 0) - (a.solvedProblems?.length || 0)
+    );
+    lbEl.innerHTML = "";
+    list.forEach((u, index) => {
+      const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `#${index + 1}`;
+      const solvedCount = u.solvedProblems ? u.solvedProblems.length : 0;
+      const isMe = currentUser && sanitizeKey(u.username) === currentUser.safeKey;
+
+      const row = document.createElement("div");
+      row.className = `lb-row ${isMe ? "me" : ""}`;
+      row.innerHTML = `
+        <span><strong>${medal} ${u.username}</strong></span>
+        <span style="color:var(--green-text);font-weight:700">${solvedCount}/${totalProbs} bài</span>
+      `;
+      lbEl.appendChild(row);
+    });
+  } catch (e) {
+    lbEl.innerHTML = `<p class="muted-text" style="color:var(--red-text)">Lỗi tải bảng xếp hạng.</p>`;
+  }
+}
+
+// =========================================================================
+// TRÌNH SOẠN THẢO CODEMIRROR (Bài tập & Phòng Code Tự Do)
+// =========================================================================
 const cmEditor = CodeMirror.fromTextArea(document.getElementById("code-editor"), {
   mode: "text/x-c++src",
   theme: "dracula",
@@ -221,443 +455,46 @@ const cmEditor = CodeMirror.fromTextArea(document.getElementById("code-editor"),
   tabSize: 4
 });
 
+const DEFAULT_SANDBOX_CODE = `#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    // Viết code C++ tự do của bạn tại đây!
+    string name;
+    if (getline(cin, name) && !name.empty()) {
+        cout << "Xin chao, " << name << "!" << endl;
+    } else {
+        cout << "Hello C++ Sandbox!" << endl;
+    }
+    return 0;
+}`;
+
+const sandboxEditor = CodeMirror.fromTextArea(document.getElementById("sandbox-editor"), {
+  mode: "text/x-c++src",
+  theme: "dracula",
+  lineNumbers: true,
+  autoCloseBrackets: true,
+  indentUnit: 4,
+  tabSize: 4
+});
+sandboxEditor.setValue(localStorage.getItem("cpp_sandbox_code") || DEFAULT_SANDBOX_CODE);
+
 // DOM Elements
+let currentTopicIndex = 0;
+let currentProblemIndex = 0;
+
 const roadmapList = document.getElementById("roadmap-list");
-const playerLevelEl = document.getElementById("player-level");
-const playerRankEl = document.getElementById("player-rank");
-const xpBarFill = document.getElementById("xp-bar-fill");
-const xpTextEl = document.getElementById("xp-text");
 const streakBadgeEl = document.getElementById("streak-badge");
 const streakCountEl = document.getElementById("streak-count");
+const solvedTotalCountEl = document.getElementById("solved-total-count");
+const problemTotalCountEl = document.getElementById("problem-total-count");
+const hudUsernameEl = document.getElementById("hud-username");
 
-const stageTagEl = document.getElementById("current-stage-tag");
-const workspaceTitleEl = document.getElementById("workspace-title");
-const tabTheoryBtn = document.getElementById("tab-theory");
-const tabPracticeBtn = document.getElementById("tab-practice");
-const theoryView = document.getElementById("theory-view");
-const practiceView = document.getElementById("practice-view");
-const theoryContentEl = document.getElementById("theory-content");
-const claimLessonBtn = document.getElementById("claim-lesson-btn");
+const curriculumContainer = document.getElementById("curriculum-container");
+const sandboxContainer = document.getElementById("sandbox-container");
+const openSandboxBtn = document.getElementById("open-sandbox-btn");
 
-const problemSelectorEl = document.getElementById("problem-selector");
-const problemTitleEl = document.getElementById("problem-title");
-const problemXpEl = document.getElementById("problem-xp");
-const problemDescEl = document.getElementById("problem-desc");
-const problemInputDescEl = document.getElementById("problem-input-desc");
-const problemOutputDescEl = document.getElementById("problem-output-desc");
-const sampleInputEl = document.getElementById("sample-input");
-const sampleOutputEl = document.getElementById("sample-output");
-const consoleOutputEl = document.getElementById("console-output");
-const testcasePillsEl = document.getElementById("testcase-pills");
-
-function saveState() {
-  localStorage.setItem("cpp_rpg_state", JSON.stringify(state));
-}
-
-function spawnFloatingXp(amount, targetEl) {
-  const rect = targetEl.getBoundingClientRect();
-  const badge = document.createElement("div");
-  badge.className = "floating-xp";
-  badge.textContent = `+${amount} XP ✨`;
-  badge.style.left = `${rect.left + rect.width / 2 - 40}px`;
-  badge.style.top = `${rect.top - 10}px`;
-  document.body.appendChild(badge);
-  setTimeout(() => badge.remove(), 1250);
-}
-
-function fireConfetti(isBig = false) {
-  if (typeof confetti !== "function") return;
-  if (isBig) {
-    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
-    setTimeout(() => confetti({ particleCount: 70, angle: 60, spread: 55, origin: { x: 0 } }), 200);
-    setTimeout(() => confetti({ particleCount: 70, angle: 120, spread: 55, origin: { x: 1 } }), 350);
-  } else {
-    confetti({ particleCount: 55, spread: 65, origin: { y: 0.65 } });
-  }
-}
-
-function getPlayerLevelInfo(xp) {
-  let current = RANKS[0];
-  let next = null;
-  for (let i = 0; i < RANKS.length; i++) {
-    if (xp >= RANKS[i].minXp) {
-      current = RANKS[i];
-      next = RANKS[i + 1] || null;
-    }
-  }
-  return { current, next };
-}
-
-function addXp(amount, sourceElement) {
-  const beforeLevel = getPlayerLevelInfo(state.xp).current.level;
-  state.xp += amount;
-  saveState();
-  const afterInfo = getPlayerLevelInfo(state.xp);
-
-  if (sourceElement) spawnFloatingXp(amount, sourceElement);
-  updateHud();
-  renderRoadmap();
-
-  if (afterInfo.current.level > beforeLevel) {
-    SoundFX.levelUp();
-    fireConfetti(true);
-    document.getElementById("levelup-text").textContent =
-      `Bạn đã đạt Lv.${afterInfo.current.level} (${afterInfo.current.title}) và mở khóa nội dung mới!`;
-    document.getElementById("levelup-modal").classList.remove("hidden");
-  } else {
-    SoundFX.pass();
-    fireConfetti(false);
-  }
-}
-
-function updateHud() {
-  const { current, next } = getPlayerLevelInfo(state.xp);
-  playerLevelEl.textContent = `Lv.${current.level}`;
-  playerRankEl.textContent = current.title;
-
-  streakCountEl.textContent = state.streak;
-  streakBadgeEl.classList.toggle("hot", state.streak >= 2);
-
-  if (next) {
-    const progress = ((state.xp - current.minXp) / (next.minXp - current.minXp)) * 100;
-    xpBarFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
-    xpTextEl.textContent = `${state.xp} / ${next.minXp} XP`;
-  } else {
-    xpBarFill.style.width = "100%";
-    xpTextEl.textContent = `${state.xp} XP (MAX)`;
-  }
-}
-
-function renderRoadmap() {
-  const playerLevel = getPlayerLevelInfo(state.xp).current.level;
-  roadmapList.innerHTML = "";
-
-  CURRICULUM.forEach((stage, idx) => {
-    const locked = playerLevel < stage.levelReq;
-    const solvedCount = stage.problems.filter(p => state.solvedProblems.includes(p.id)).length;
-    const lessonDone = state.readLessons.includes(stage.id);
-
-    const div = document.createElement("div");
-    div.className = `stage-item ${idx === currentStageIndex ? "active" : ""} ${locked ? "locked" : ""}`;
-    div.innerHTML = `
-      <div class="stage-item-header">
-        <span>${locked ? `🔒 Cần Lv.${stage.levelReq}` : `🔓 Lv.${stage.levelReq}`}</span>
-        <span>${lessonDone ? "📖✓" : "📖"} • ${solvedCount}/${stage.problems.length} bài</span>
-      </div>
-      <div class="stage-item-title">${stage.title}</div>
-    `;
-
-    if (!locked) {
-      div.onclick = () => {
-        currentStageIndex = idx;
-        currentProblemIndex = 0;
-        renderRoadmap();
-        renderWorkspace();
-      };
-    }
-    roadmapList.appendChild(div);
-  });
-}
-
-function renderWorkspace() {
-  const stage = CURRICULUM[currentStageIndex];
-  stageTagEl.textContent = `Yêu cầu Lv.${stage.levelReq}`;
-  workspaceTitleEl.textContent = stage.title;
-
-  // Render Lý thuyết
-  theoryContentEl.innerHTML = stage.lesson.content;
-  const lessonRead = state.readLessons.includes(stage.id);
-  if (lessonRead) {
-    claimLessonBtn.textContent = "✔ Đã nhận XP bài học này";
-    claimLessonBtn.disabled = true;
-  } else {
-    claimLessonBtn.textContent = `✅ Đã hiểu lý thuyết (+${stage.lesson.xp} XP)`;
-    claimLessonBtn.disabled = false;
-  }
-
-  // Render danh sách bài tập
-  problemSelectorEl.innerHTML = "";
-  stage.problems.forEach((prob, idx) => {
-    const isSolved = state.solvedProblems.includes(prob.id);
-    const btn = document.createElement("button");
-    btn.className = `prob-chip ${idx === currentProblemIndex ? "active" : ""} ${isSolved ? "solved" : ""}`;
-    btn.textContent = `${isSolved ? "✔ " : ""}${prob.title}`;
-    btn.onclick = () => {
-      currentProblemIndex = idx;
-      renderWorkspace();
-    };
-    problemSelectorEl.appendChild(btn);
-  });
-
-  // Render chi tiết bài tập
-  const prob = stage.problems[currentProblemIndex];
-  problemTitleEl.textContent = prob.title;
-  problemXpEl.textContent = state.solvedProblems.includes(prob.id)
-    ? "✔ Đã hoàn thành"
-    : `+${prob.xp} XP`;
-  problemDescEl.textContent = prob.desc;
-  problemInputDescEl.textContent = prob.inputDesc;
-  problemOutputDescEl.textContent = prob.outputDesc;
-  sampleInputEl.textContent = prob.testCases[0].input;
-  sampleOutputEl.textContent = prob.testCases[0].expected;
-
-  const savedCode = localStorage.getItem(`code_${prob.id}`);
-  cmEditor.setValue(savedCode || prob.starterCode);
-  setTimeout(() => cmEditor.refresh(), 15);
-
-  testcasePillsEl.innerHTML = "";
-  setConsole("Sẵn sàng chấm bài. Hãy viết code C++ và bấm Nộp bài.", "");
-}
-
-function setConsole(text, statusClass) {
-  consoleOutputEl.textContent = text;
-  consoleOutputEl.className = `console-output ${statusClass}`;
-  if (statusClass === "error") {
-    consoleOutputEl.classList.remove("shake-anim");
-    void consoleOutputEl.offsetWidth; // trigger reflow
-    consoleOutputEl.classList.add("shake-anim");
-  }
-}
-
-// Gọi API Wandbox biên dịch C++ thật
-async function executeCpp(sourceCode, stdinInput) {
-  const response = await fetch("https://wandbox.org/api/compile.json", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      compiler: "gcc-head",
-      code: sourceCode,
-      stdin: stdinInput,
-      "compiler-option-raw": "-O2\n-std=c++17"
-    })
-  });
-
-  if (!response.ok) {
-    throw new Error("Máy chủ biên dịch phản hồi lỗi HTTP " + response.status);
-  }
-
-  const data = await response.json();
-
-  if (data.status === undefined && data.compiler_error) {
-    return { ok: false, errorType: "LỖI BIÊN DỊCH (Compile Error)", detail: data.compiler_error };
-  }
-
-  if (data.status !== "0") {
-    return {
-      ok: false,
-      errorType: `LỖI THỰC THI (Exit Code ${data.status})`,
-      detail: data.program_error || data.compiler_error || "Chương trình dừng đột ngột."
-    };
-  }
-
-  return {
-    ok: true,
-    output: (data.program_output || "").replace(/\r\n/g, "\n").trim()
-  };
-}
-
-// Chạy thử ví dụ
-async function handleRunSample() {
-  const prob = CURRICULUM[currentStageIndex].problems[currentProblemIndex];
-  const rawCode = cmEditor.getValue();
-
-  if (!rawCode.trim()) {
-    SoundFX.error();
-    setConsole("❌ Bạn chưa nhập code C++!", "error");
-    return;
-  }
-
-  localStorage.setItem(`code_${prob.id}`, rawCode);
-  testcasePillsEl.innerHTML = `<span class="tc-pill running">⏳ Ví dụ #1</span>`;
-  setConsole("⏳ Đang biên dịch và chạy thử ví dụ...", "");
-
-  try {
-    const sample = prob.testCases[0];
-    const res = await executeCpp(rawCode, sample.input);
-
-    if (!res.ok) {
-      SoundFX.error();
-      testcasePillsEl.innerHTML = `<span class="tc-pill fail">✖ Lỗi biên dịch</span>`;
-      setConsole(`❌ ${res.errorType}:\n${res.detail}`, "error");
-      return;
-    }
-
-    const passed = res.output === sample.expected.trim();
-    if (passed) {
-      SoundFX.pass();
-      testcasePillsEl.innerHTML = `<span class="tc-pill pass">✔ Ví dụ #1</span>`;
-      setConsole(
-        `✅ Chạy thử ví dụ KHỚP!\n• Input: ${sample.input}\n• Output của bạn: ${res.output}\n\n👉 Bấm "Nộp bài chấm điểm" để kiểm tra toàn bộ test case ẩn và nhận XP!`,
-        "success"
-      );
-    } else {
-      SoundFX.error();
-      testcasePillsEl.innerHTML = `<span class="tc-pill fail">✖ Ví dụ #1</span>`;
-      setConsole(
-        `⚠️ Output chưa khớp ví dụ:\n• Input: ${sample.input}\n• Mong đợi: ${sample.expected}\n• Thực tế: ${res.output || "(Không in ra gì)"}`,
-        "error"
-      );
-    }
-  } catch (err) {
-    SoundFX.error();
-    setConsole(`❌ Không thể kết nối trình biên dịch: ${err.message}`, "error");
-  }
-}
-
-// Nộp bài chấm điểm toàn bộ test case
-async function handleSubmitCode() {
-  const prob = CURRICULUM[currentStageIndex].problems[currentProblemIndex];
-  const rawCode = cmEditor.getValue();
-  const submitBtn = document.getElementById("submit-code-btn");
-
-  if (!rawCode.trim()) {
-    SoundFX.error();
-    setConsole("❌ Bạn chưa nhập code C++!", "error");
-    return;
-  }
-
-  localStorage.setItem(`code_${prob.id}`, rawCode);
-  submitBtn.disabled = true;
-  testcasePillsEl.innerHTML = "";
-
-  try {
-    for (let i = 0; i < prob.testCases.length; i++) {
-      const tc = prob.testCases[i];
-      const pill = document.createElement("span");
-      pill.className = "tc-pill running";
-      pill.textContent = `⏳ Test #${i + 1}`;
-      testcasePillsEl.appendChild(pill);
-
-      setConsole(`⏳ Đang chấm Test case ${i + 1}/${prob.testCases.length}...`, "");
-      const res = await executeCpp(rawCode, tc.input);
-
-      if (!res.ok) {
-        pill.className = "tc-pill fail";
-        pill.textContent = `✖ Test #${i + 1}`;
-        state.streak = 0;
-        saveState();
-        updateHud();
-        SoundFX.error();
-        setConsole(`❌ ${res.errorType}:\n${res.detail}`, "error");
-        return;
-      }
-
-      if (res.output !== tc.expected.trim()) {
-        pill.className = "tc-pill fail";
-        pill.textContent = `✖ Test #${i + 1}`;
-        state.streak = 0;
-        saveState();
-        updateHud();
-        SoundFX.error();
-        setConsole(
-          `❌ SAI Ở TEST CASE #${i + 1}:\n• Input: ${tc.input}\n• Đáp án đúng: ${tc.expected}\n• Output của bạn: ${res.output || "(Trống)"}`,
-          "error"
-        );
-        return;
-      }
-
-      pill.className = "tc-pill pass";
-      pill.textContent = `✔ Test #${i + 1}`;
-    }
-
-    // Vượt qua 100% test case
-    state.streak += 1;
-    const alreadySolved = state.solvedProblems.includes(prob.id);
-
-    if (!alreadySolved) {
-      state.solvedProblems.push(prob.id);
-      addXp(prob.xp, submitBtn);
-      renderWorkspace();
-      // Giữ lại các pill xanh sau khi renderWorkspace
-      prob.testCases.forEach((_, idx) => {
-        const p = document.createElement("span");
-        p.className = "tc-pill pass";
-        p.textContent = `✔ Test #${idx + 1}`;
-        testcasePillsEl.appendChild(p);
-      });
-      setConsole(
-        `🎉 CHÍNH XÁC! Vượt qua ${prob.testCases.length}/${prob.testCases.length} test case.\n🏆 Bạn nhận được +${prob.xp} XP! (Chuỗi thắng: ${state.streak} 🔥)`,
-        "success"
-      );
-    } else {
-      saveState();
-      updateHud();
-      SoundFX.pass();
-      setConsole(
-        `✅ CHÍNH XÁC! Vượt qua ${prob.testCases.length}/${prob.testCases.length} test case.\n(Bạn đã nhận XP cho bài này trước đó • Chuỗi thắng: ${state.streak} 🔥)`,
-        "success"
-      );
-    }
-  } catch (err) {
-    SoundFX.error();
-    setConsole(`❌ Lỗi kết nối máy chủ chấm bài: ${err.message}`, "error");
-  } finally {
-    submitBtn.disabled = false;
-  }
-}
-
-// Chuyển tab Lý thuyết / Luyện tập
-tabTheoryBtn.onclick = () => {
-  tabTheoryBtn.classList.add("active");
-  tabPracticeBtn.classList.remove("active");
-  theoryView.classList.remove("hidden");
-  practiceView.classList.add("hidden");
-};
-
-tabPracticeBtn.onclick = () => {
-  tabPracticeBtn.classList.add("active");
-  tabTheoryBtn.classList.remove("active");
-  practiceView.classList.remove("hidden");
-  theoryView.classList.add("hidden");
-  setTimeout(() => cmEditor.refresh(), 15);
-};
-
-// Nhận thưởng đọc lý thuyết
-claimLessonBtn.onclick = () => {
-  const stage = CURRICULUM[currentStageIndex];
-  if (!state.readLessons.includes(stage.id)) {
-    state.readLessons.push(stage.id);
-    addXp(stage.lesson.xp, claimLessonBtn);
-    renderWorkspace();
-  }
-};
-
-document.getElementById("reset-code-btn").onclick = () => {
-  const prob = CURRICULUM[currentStageIndex].problems[currentProblemIndex];
-  cmEditor.setValue(prob.starterCode);
-  localStorage.removeItem(`code_${prob.id}`);
-  testcasePillsEl.innerHTML = "";
-  setConsole("Đã khôi phục code mẫu.", "");
-};
-
-document.getElementById("run-sample-btn").onclick = handleRunSample;
-document.getElementById("submit-code-btn").onclick = handleSubmitCode;
-
-document.getElementById("sound-toggle-btn").onclick = (e) => {
-  SoundFX.enabled = !SoundFX.enabled;
-  e.target.textContent = SoundFX.enabled ? "🔊" : "🔇";
-};
-
-document.getElementById("close-modal-btn").onclick = () => {
-  document.getElementById("levelup-modal").classList.add("hidden");
-};
-
-document.getElementById("reset-btn").onclick = () => {
-  if (confirm("Bạn có chắc muốn xóa toàn bộ cấp độ và XP để chơi lại từ đầu?")) {
-    localStorage.clear();
-    state = { xp: 0, streak: 0, readLessons: [], solvedProblems: [] };
-    currentStageIndex = 0;
-    currentProblemIndex = 0;
-    updateHud();
-    renderRoadmap();
-    renderWorkspace();
-  }
-};
-
-// Khởi chạy ứng dụng
-updateHud();
-renderRoadmap();
-renderWorkspace();
-updateHud();
-renderRoadmap();
-renderWorkspace();
+const topicTagEl = document.getElementById("current-topic-tag");
